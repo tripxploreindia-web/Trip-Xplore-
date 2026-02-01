@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripXplore | Premium Travel Agency</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* CORE STYLES */
+*{margin:0;padding:0;box-sizing:border-box;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#f4f7f9;color:#333;padding-top: 80px; scroll-behavior: smooth;}
+
+/* HEADER & NAVIGATION */
+header{
+  background:#0a3d62; height: 80px; padding:0 30px; display:flex;
+  justify-content:space-between; align-items:center; color:#fff;
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+}
+.logo h1{font-size:22px; font-weight: 800; color: #fbc531;}
+nav{display: flex; align-items: center; gap: 12px;}
+nav a{
+  color:#fff; text-decoration:none; font-size: 11px; font-weight:bold;
+  text-transform: uppercase; transition: 0.3s; padding: 5px 8px; border-radius: 4px;
+}
+nav a:hover{background: rgba(255,255,255,0.1); color:#fbc531;}
+.search-icon svg { width: 22px; height: 22px; fill: #fff; cursor: pointer;}
+
+/* HERO */
+.hero{
+  height:60vh;
+  background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+  url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1') center/cover no-repeat;
+  display:flex; align-items:center; justify-content:center; text-align:center; color:#fff;
+}
+.hero h2{font-size:45px; margin-bottom: 10px;}
+.hero button{
+  margin-top: 20px; padding:15px 40px; border:none; background:#fbc531; 
+  cursor:pointer; font-weight:bold; border-radius: 30px; font-size: 16px;
+}
+
+/* SLIDER ARCHITECTURE */
+.slider-section{padding:50px 30px; background:#fff; margin-bottom:5px;}
+.slider-section:nth-child(even){background: #f9f9f9;}
+.slider-section h2{
+  margin-bottom:25px; font-size:24px; color: #0a3d62;
+  border-left: 6px solid #fbc531; padding-left: 15px;
+}
+.slider{position:relative; display:flex; align-items:center;}
+.slider-track{
+  display:flex; overflow-x:auto; scroll-behavior:smooth; gap:18px; padding:10px 0;
+}
+.slider-track::-webkit-scrollbar{display:none}
+
+/* PACKAGE CARDS */
+.pkg{
+  min-width:260px; background:#fff; border: 1px solid #eee;
+  border-radius:12px; overflow:hidden; transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex; flex-direction: column;
+}
+.pkg-img{ height: 140px; background: #ececec; width: 100%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #aaa; font-size: 14px;}
+.pkg-info{ padding: 15px; text-align: center; }
+.pkg:hover {transform: translateY(-5px); border-color: #fbc531;}
+.pkg h3 {font-size: 17px; color: #0a3d62; margin-bottom: 5px;}
+.duration { font-size: 12px; color: #666; background: #f0f0f0; padding: 3px 10px; border-radius: 15px; display: inline-block; margin-bottom: 10px; }
+.pkg .price {color: #d35400; font-size: 19px; font-weight: 800; margin-bottom: 12px; display: block;}
+.book-btn {
+  padding: 10px; background: #0a3d62; color: #fff; border: none;
+  border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold;
+}
+
+.nav-btn{
+  background:#0a3d62; color:#fff; border:none; width: 40px; height: 40px;
+  cursor:pointer; border-radius:50%; position: absolute; z-index: 10; font-size: 18px;
+}
+.prev-btn{left: -15px;}
+.next-btn{right: -15px;}
+
+/* WHY CHOOSE US */
+.why-us { padding: 80px 30px; background: #0a3d62; color: #fff; text-align: center; }
+.why-us-content { max-width: 900px; margin: 0 auto; }
+.why-us h2 { font-size: 36px; color: #fbc531; margin-bottom: 25px; }
+.why-us p { line-height: 1.8; font-size: 18px; opacity: 0.9; margin-bottom: 40px;}
+.features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.feature-box { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; width: 250px; border: 1px solid rgba(251, 197, 49, 0.3); }
+.feature-box span { color: #fbc531; font-size: 24px; display: block; margin-bottom: 10px; }
+
+/* VLOG / NEWS */
+.vlog-section { padding: 60px 30px; background: #fff; }
+.vlog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+.vlog-card { border-radius: 15px; overflow: hidden; border: 1px solid #eee; }
+.vlog-content { padding: 20px; }
+.vlog-date { color: #fbc531; font-size: 12px; font-weight: bold; }
+
+/* FOOTER */
+footer{ background:#051d2f; color:#fff; padding: 60px 30px 20px; }
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 40px; }
+.footer-col { flex: 1; min-width: 200px; }
+.footer-col h3 { color: #fbc531; margin-bottom: 20px; font-size: 18px; }
+.footer-col p { font-size: 14px; color: #ccc; margin-bottom: 10px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: #aaa; text-decoration: none; font-size: 14px; transition: 0.3s; }
+.footer-col ul li a:hover { color: #fbc531; padding-left: 5px; }
+
+.social-links { display: flex; gap: 12px; margin-top: 20px; }
+.social-links a { 
+    color: #fff; font-size: 18px; transition: 0.3s; 
+    width: 35px; height: 35px; background: rgba(255,255,255,0.1); 
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+.social-links a:hover { background: #fbc531; color: #051d2f; transform: translateY(-3px); }
+.footer-bottom { text-align: center; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 13px; color: #777;}
+
+@media(max-width:1100px){ nav { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><h1>TripXplore</h1></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Indian Trip</a>
+    <a href="#">International</a>
+    <a href="#">Short Trip</a>
+    <a href="#">Activities</a>
+    <a href="#">Honeymoon</a>
+    <a href="#">Other Services</a>
+  </nav>
+  <div class="search-icon"><svg viewBox="0 0 24 24" width="24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="white"/></svg></div>
+</header>
+
+<div class="hero">
+  <div>
+    <h2>Your Trusted Travel Partner</h2>
+    <p>Authentic Experiences. Transparent Pricing. Memories for Life.</p>
+    <button>Explore Packages</button>
+  </div>
+</div>
+
+<section class="slider-section">
+  <h2>Trending Indian Destinations</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Lakshadweep</div><div class="pkg-info"><h3>Lakshadweep</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹34,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Varanasi</div><div class="pkg-info"><h3>Varanasi</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹12,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Ayodhya</div><div class="pkg-info"><h3>Ayodhya</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹9,999</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Hampi</div><div class="pkg-info"><h3>Hampi</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹14,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Spiti</div><div class="pkg-info"><h3>Spiti Valley</h3><span class="duration">⏱ 8D/7N</span><span class="price">₹28,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Gokarna</div><div class="pkg-info"><h3>Gokarna</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹11,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Zuluk</div><div class="pkg-info"><h3>Zuluk</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹18,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Coorg</div><div class="pkg-info"><h3>Coorg</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹13,200</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Munnar</div><div class="pkg-info"><h3>Munnar</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹16,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Puri</div><div class="pkg-info"><h3>Jagannath Puri</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹10,500</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Popular Packages</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Shimla</div><div class="pkg-info"><h3>Shimla Manali</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹19,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Triangle</div><div class="pkg-info"><h3>Golden Triangle</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹25,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Kashmir</div><div class="pkg-info"><h3>Kashmir Valley</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹29,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Kerala</div><div class="pkg-info"><h3>Kerala Mix</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹24,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Andaman</div><div class="pkg-info"><h3>Andaman Fun</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹38,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Bhutan</div><div class="pkg-info"><h3>Bhutan Hills</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹42,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Nepal</div><div class="pkg-info"><h3>Nepal Tour</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹31,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Goa</div><div class="pkg-info"><h3>Goa North/South</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹20,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Sikkim</div><div class="pkg-info"><h3>Gangtok Spec</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹26,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Agra</div><div class="pkg-info"><h3>Agra Fort</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹8,500</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Romantic Escapes</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Maldives</div><div class="pkg-info"><h3>Maldives</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹85,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Paris</div><div class="pkg-info"><h3>Paris</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹1,15,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Santorini</div><div class="pkg-info"><h3>Santorini</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹1,40,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Bali</div><div class="pkg-info"><h3>Bali</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹48,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Swiss</div><div class="pkg-info"><h3>Swiss Love</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹1,80,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Mauritius</div><div class="pkg-info"><h3>Mauritius</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹75,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Venice</div><div class="pkg-info"><h3>Venice</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹95,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Kyoto</div><div class="pkg-info"><h3>Kyoto</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹1,05,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Udaipur</div><div class="pkg-info"><h3>Udaipur</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹32,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Seychelles</div><div class="pkg-info"><h3>Seychelles</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹1,10,000</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Short Trip</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Rishi</div><div class="pkg-info"><h3>Rishikesh</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹4,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Lonavala</div><div class="pkg-info"><h3>Lonavala</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹5,200</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Mathura</div><div class="pkg-info"><h3>Mathura</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹6,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Nainital</div><div class="pkg-info"><h3>Nainital</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹7,800</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Corbett</div><div class="pkg-info"><h3>Jim Corbett</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹9,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Alibaug</div><div class="pkg-info"><h3>Alibaug</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹6,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Pondy</div><div class="pkg-info"><h3>Pondicherry</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹8,800</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Agra</div><div class="pkg-info"><h3>Agra Day</h3><span class="duration">⏱ 1D/0N</span><span class="price">₹4,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Chandigarh</div><div class="pkg-info"><h3>Chandigarh</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹7,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Jaipur</div><div class="pkg-info"><h3>Jaipur</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹7,500</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Activities</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Rafting</div><div class="pkg-info"><h3>Rafting</h3><span class="duration">⏱ 3H</span><span class="price">₹1,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Paraglide</div><div class="pkg-info"><h3>Paragliding</h3><span class="duration">⏱ 1H</span><span class="price">₹2,800</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Scuba</div><div class="pkg-info"><h3>Scuba</h3><span class="duration">⏱ 4H</span><span class="price">₹4,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Ski</div><div class="pkg-info"><h3>Skiing</h3><span class="duration">⏱ 1D</span><span class="price">₹6,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Trek</div><div class="pkg-info"><h3>Trekking</h3><span class="duration">⏱ 4D</span><span class="price">₹8,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Balloon</div><div class="pkg-info"><h3>Hot Air</h3><span class="duration">⏱ 2H</span><span class="price">₹12,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Bungee</div><div class="pkg-info"><h3>Bungee</h3><span class="duration">⏱ 2H</span><span class="price">₹3,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Surf</div><div class="pkg-info"><h3>Surfing</h3><span class="duration">⏱ 2H</span><span class="price">₹2,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Safari</div><div class="pkg-info"><h3>Desert Safari</h3><span class="duration">⏱ 1N</span><span class="price">₹2,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Camp</div><div class="pkg-info"><h3>Camping</h3><span class="duration">⏱ 2D</span><span class="price">₹1,800</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Customize Trip</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Family</div><div class="pkg-info"><h3>Family Mix</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Solo</div><div class="pkg-info"><h3>Solo Adventure</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Corp</div><div class="pkg-info"><h3>Corp Offsite</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Luxury</div><div class="pkg-info"><h3>Luxury</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Budget</div><div class="pkg-info"><h3>Backpacker</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Yoga</div><div class="pkg-info"><h3>Wellness</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Photo</div><div class="pkg-info"><h3>Photography</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Wild</div><div class="pkg-info"><h3>Wildlife</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Senior</div><div class="pkg-info"><h3>Senior Spec</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+      <div class="pkg"><div class="pkg-img">Extreme</div><div class="pkg-info"><h3>Extreme</h3><span class="duration">⏱ Flexi</span><span class="price">Quote</span><button class="book-btn">Inquire</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Best Selling Packages</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Vietnam</div><div class="pkg-info"><h3>Vietnam</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹39,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Thailand</div><div class="pkg-info"><h3>Thailand</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹42,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Dubai</div><div class="pkg-info"><h3>Dubai</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹56,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Ladakh</div><div class="pkg-info"><h3>Leh Ladak</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹35,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Meghalaya</div><div class="pkg-info"><h3>Meghalaya</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹27,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Baku</div><div class="pkg-info"><h3>Baku</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹65,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Lanka</div><div class="pkg-info"><h3>Sri Lanka</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹33,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Goa</div><div class="pkg-info"><h3>Goa Group</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹12,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Tawang</div><div class="pkg-info"><h3>Tawang</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹28,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Darjeeling</div><div class="pkg-info"><h3>Darjeeling</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹16,500</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>Indian Trip</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">Mysore</div><div class="pkg-info"><h3>Mysore</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹14,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Kanha</div><div class="pkg-info"><h3>Kanha</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹18,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Madurai</div><div class="pkg-info"><h3>Madurai</h3><span class="duration">⏱ 2D/1N</span><span class="price">₹11,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Manali</div><div class="pkg-info"><h3>Manali</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹15,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Dharamshala</div><div class="pkg-info"><h3>Dharamshala</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹13,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Jodhpur</div><div class="pkg-info"><h3>Jodhpur</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹16,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Pachmarhi</div><div class="pkg-info"><h3>Pachmarhi</h3><span class="duration">⏱ 4D/3N</span><span class="price">₹14,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Gangtok</div><div class="pkg-info"><h3>Gangtok</h3><span class="duration">⏱ 5D/4N</span><span class="price">₹22,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Alleppey</div><div class="pkg-info"><h3>Alleppey</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹19,500</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Maha</div><div class="pkg-info"><h3>Mahabaleshwar</h3><span class="duration">⏱ 3D/2N</span><span class="price">₹12,000</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="slider-section">
+  <h2>International Trip</h2>
+  <div class="slider">
+    <button class="nav-btn prev-btn" onclick="slide(this,-1)">❮</button>
+    <div class="slider-track">
+      <div class="pkg"><div class="pkg-img">London</div><div class="pkg-info"><h3>London</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹1,25,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">NYC</div><div class="pkg-info"><h3>New York</h3><span class="duration">⏱ 8D/7N</span><span class="price">₹2,10,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Japan</div><div class="pkg-info"><h3>Japan</h3><span class="duration">⏱ 9D/8N</span><span class="price">₹1,85,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Australia</div><div class="pkg-info"><h3>Australia</h3><span class="duration">⏱ 10D/9N</span><span class="price">₹1,95,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Egypt</div><div class="pkg-info"><h3>Egypt</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹88,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Greece</div><div class="pkg-info"><h3>Greece</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹1,05,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Iceland</div><div class="pkg-info"><h3>Iceland</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹1,65,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Kenya</div><div class="pkg-info"><h3>Kenya</h3><span class="duration">⏱ 6D/5N</span><span class="price">₹95,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Turkiye</div><div class="pkg-info"><h3>Turkiye</h3><span class="duration">⏱ 7D/6N</span><span class="price">₹82,000</span><button class="book-btn">Book Now</button></div></div>
+      <div class="pkg"><div class="pkg-img">Spain</div><div class="pkg-info"><h3>Spain</h3><span class="duration">⏱ 8D/7N</span><span class="price">₹1,15,000</span><button class="book-btn">Book Now</button></div></div>
+    </div>
+    <button class="nav-btn next-btn" onclick="slide(this,1)">❯</button>
+  </div>
+</section>
+
+<section class="why-us">
+  <div class="why-us-content">
+    <h2>Why Choose TripXplore?</h2>
+    <p>We believe travel should be more than just visiting a place—it should be about discovering a new part of yourself.</p>
+    <div class="features-grid">
+        <div class="feature-box"><span>🛡️</span><strong>24/7 Safety</strong><br>Real-time ground support wherever you are.</div>
+        <div class="feature-box"><span>💎</span><strong>Handpicked Stays</strong><br>We only book hotels we have personally verified.</div>
+        <div class="feature-box"><span>🤝</span><strong>Trusted Guides</strong><br>Local experts who tell the stories others miss.</div>
+        <div class="feature-box"><span>💰</span><strong>Fair Pricing</strong><br>Transparent costs with no hidden "tourist taxes".</div>
+    </div>
+  </div>
+</section>
+
+<section class="vlog-section">
+  <h2 style="color:#0a3d62; border-left: 6px solid #fbc531; padding-left: 15px;">Travel Vlog & News</h2>
+  <div class="vlog-grid">
+    <div class="vlog-card"><div class="vlog-content"><span class="vlog-date">FEB 1, 2026</span><h3>The Rise of Slow Travel</h3><p>Why travelers are choosing 10-day immersions over 2-day city hops this year...</p></div></div>
+    <div class="vlog-card"><div class="vlog-content"><span class="vlog-date">JAN 31, 2026</span><h3>Visa Updates 2026</h3><p>Full list of 15+ countries offering visa-on-arrival for Indian passport holders...</p></div></div>
+    <div class="vlog-card"><div class="vlog-content"><span class="vlog-date">JAN 30, 2026</span><h3>Packing Tips</h3><p>How to travel across Europe with just a 7kg carry-on bag...</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 New Delhi, India</p>
+      <p>✉ support@tripxplore.com</p>
+      <p>📞 +91 12345 67890</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Our Blog</a></li>
+        <li><a href="#">Partner with Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Support & Policy</h3>
+      <ul>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 TripXplore | Travel With Confidence.
+  </div>
+</footer>
+
+<script>
+function slide(btn,dir){
+  const track = btn.parentElement.querySelector('.slider-track');
+  track.scrollLeft += dir * 280; 
+}
+</script>
+
+</body>
+</html>
